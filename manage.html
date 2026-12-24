@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Manage · SmartLearn{% endblock %}{% block content %}
+<div class="page-heading"><div><span class="eyebrow">TRAINER / ADMIN SPACE</span><h1>Platform overview</h1><p>Read-only overview of the prototype learning catalog and learners.</p></div></div>
+<div class="two-col"><section class="panel"><h2>Learners</h2>{% for learner in learners %}<div class="list-row"><strong>{{ learner.name }}</strong><span class="muted">{{ learner.email }}</span></div>{% else %}<p>No learners.</p>{% endfor %}</section><section class="panel"><h2>Target roles</h2>{% for role in roles %}<div class="list-row"><strong>{{ role.title }}</strong><span class="muted">{{ role.description }}</span></div>{% endfor %}</section></div>
+<section class="panel"><h2>Course catalog</h2>{% for course in courses %}<div class="list-row"><strong>{{ course.title }}</strong><span class="muted">{{ course.skill_name }}</span></div>{% endfor %}</section>
+{% endblock %}
