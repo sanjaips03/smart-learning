@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Courses · SmartLearn{% endblock %}{% block content %}
+<div class="page-heading"><div><span class="eyebrow">LEARNING LIBRARY</span><h1>Courses & modules</h1><p>Enroll in courses that build the skills your target role needs.</p></div></div>
+<div class="course-grid">{% for course in courses %}<article class="panel course-card"><span class="course-tag">{{ course.skill_name }}</span><h2>{{ course.title }}</h2><p>{{ course.description }}</p><div class="course-meta">{{ course.duration_hours }} hours · Self-paced</div><a class="text-link" href="{{ course.content_url }}" target="_blank" rel="noopener">Open learning resource ↗</a>{% if course.id in enrolled %}<span class="status complete">Added to plan</span>{% else %}<form method="post" action="{{ url_for('enroll', course_id=course.id) }}"><button class="button full">Add to my plan</button></form>{% endif %}</article>{% endfor %}</div>
+{% endblock %}

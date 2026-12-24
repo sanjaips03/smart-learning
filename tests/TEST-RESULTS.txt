@@ -1,0 +1,16 @@
+Validation performed in the build environment
+
+- Python syntax compilation: PASSED (python -m compileall -q).
+- Flask integration tests: NOT EXECUTED. Flask is not preinstalled in this environment and package installation could not reach the package index because network access is unavailable.
+- Docker image/container execution: NOT EXECUTED in this environment.
+
+Run the full test suite after installing requirements:
+  python -m pip install -r requirements.txt
+  python -m unittest discover -s tests -v
+
+Then validate Docker locally:
+  docker compose up --build -d
+  docker compose ps
+  docker compose logs -f web
+
+Do not treat this project as fully runtime-tested until those commands pass on your machine or in GitHub Actions.

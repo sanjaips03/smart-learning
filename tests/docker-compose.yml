@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    image: smart-learning-platform:latest
+    container_name: smart-learning-platform
+    ports:
+      - "5000:5000"
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-replace-this-for-production}
+      DATABASE_PATH: /app/instance/learning.db
+      PORT: 5000
+    volumes:
+      - learning_data:/app/instance
+    restart: unless-stopped
+
+volumes:
+  learning_data:
